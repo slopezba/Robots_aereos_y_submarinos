@@ -21,6 +21,7 @@ from uji_escenarios.ros import NodoEscenario, ejecutar
 
 AGUA = np.array([150.0, 120.0, 40.0], np.float32)   # BGR
 ATENUACION = 0.12                                   # 1/m
+CONTRASTE = 0.6                                     # ajustado con imágenes de Stonefish
 
 # Por ejercicio: topic, tamaño, campo de visión horizontal, posición en ejes del robot
 # (avance, estribor, abajo) y matriz de la cámara a esos ejes.
@@ -62,7 +63,7 @@ def dibujar(imagen, textura, esquinas, posicion, R, K):
     tam = (int(x1 - x0), int(y1 - y0))
     placa = cv2.warpPerspective(textura, H, tam).astype(np.float32)[..., None]
     mascara = cv2.warpPerspective(np.ones(textura.shape, np.float32), H, tam)[..., None]
-    visible = math.exp(-ATENUACION * float(np.linalg.norm(puntos.mean(0))))
+    visible = CONTRASTE * math.exp(-ATENUACION * float(np.linalg.norm(puntos.mean(0))))
     color = AGUA + (placa - AGUA) * visible
     zona = imagen[y0:y1, x0:x1]
     zona[:] = (zona * (1 - mascara) + color * mascara).astype(np.uint8)

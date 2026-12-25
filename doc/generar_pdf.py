@@ -77,7 +77,7 @@ def main():
 <section class="portada"><h1>Ejercicios de robótica marina</h1>
 <p>Robots aéreos y submarinos · Universitat Jaume I</p>
 <img src="data:image/jpeg;base64,{foto}" alt="Simulación">
-<p class="pie">Código: github.com/slopezba/robots_aereos_y_submarinos<br>
+<p class="pie">Código: github.com/slopezba/Robots_aereos_y_submarinos<br>
 Basado en el taller de robótica marina de ROSCon España 2026, de Inés Pérez y colaboradores.</p>
 </section><h1>Contenido</h1><ul class="indice">{indice}</ul>{cuerpo}</html>"""
     with sync_playwright() as p:
