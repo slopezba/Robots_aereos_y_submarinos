@@ -37,7 +37,7 @@ Desde 30 s después de que el barco arranque hasta que termina su ruta:
 - `error_profundidad_rms_m`.
 - `tiempo_en_formacion`: fracción del tiempo a menos de 1,5 m del objetivo.
 
-**Referencia.** La solución del profesorado, con la semilla 0, obtiene un error horizontal RMS de 0,74 m, un máximo de 2,98 m y un tiempo en formación de 0,92.
+**Referencia.** La solución del profesorado, con las semillas 0 y 1, obtiene un error horizontal RMS entre 0,65 y 0,74 m, un máximo entre 1,83 y 2,98 m y un tiempo en formación entre 0,92 y 0,96.
 
 ![Trayectorias y error de la semilla 0 con la solución del profesorado.](../../doc/img/ej5.png)
 

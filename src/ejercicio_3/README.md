@@ -45,7 +45,7 @@ El evaluador compara `/ej3/odometria` con la posición real, a partir de 10 s de
 - `nees_dentro_95`: fracción del tiempo en que el error cabe en la covarianza que declaras. Lo ideal es 0,95. Mucho menos indica exceso de confianza; siempre 1,0, una covarianza inflada.
 - `frecuencia_hz`: de tu odometría.
 
-**Referencia.** La solución del profesorado, con las semillas 0 y 1, obtiene un error horizontal RMS entre 0,11 y 0,12 m, un máximo entre 0,31 y 0,57 m, un error de rumbo entre 0,7 y 1,1° y un `nees_dentro_95` entre 0,98 y 0,99. Medido con la cámara calculada con OpenCV (`grafico:=false`).
+**Referencia.** La solución del profesorado, con las semillas 0, 1 y 2, obtiene un error horizontal RMS entre 0,12 y 0,17 m, un máximo entre 0,45 y 0,63 m, un error de rumbo entre 0,7 y 0,9° y un `nees_dentro_95` entre 0,98 y 1,00. Medido con la cámara calculada con OpenCV (`grafico:=false`).
 
 ![Imagen de la cámara inferior con dos marcadores del fondo.](../../doc/img/ej3.jpg)
 

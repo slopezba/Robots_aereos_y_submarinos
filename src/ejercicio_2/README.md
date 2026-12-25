@@ -6,7 +6,7 @@
 
 El BlueROV2 aparece en un tanque, a varios metros de una pared con un marcador ArUco y con un rumbo cualquiera. Debe encontrar el marcador, acercarse y mantener la **cámara frontal a 1,0 m del marcador, centrada y perpendicular a él**, durante al menos 30 s.
 
-Hay corriente de hasta 0,12 m/s, la imagen tiene ruido y poco contraste, y la cámara se apaga entre 1 y 3 s cada cierto tiempo. El robot no puede perderse durante los apagones.
+Hay corriente de hasta 0,12 m/s, la imagen tiene ruido y poco contraste (el detector con sus valores por defecto no siempre basta), y la cámara se apaga entre 1 y 3 s cada cierto tiempo. El robot no puede perderse durante los apagones.
 
 El marcador es del diccionario `DICT_4X4_50`, con ID 20 y 0,5 m de lado (cuadrado negro). En el fondo hay otros marcadores que no debes confundir con él.
 
@@ -37,7 +37,7 @@ El robot está en el objetivo cuando la cámara está a menos de 0,3 m del punto
 
 Deja que el robot se estabilice y grábalo al menos 30 s más antes de parar la grabación.
 
-**Referencia.** La solución del profesorado, con las semillas 0, 1 y 2, obtiene un tiempo hasta el objetivo entre 37 y 51 s, un error final de posición entre 0,03 y 0,11 m y de rumbo entre 0,2 y 0,4°, con una permanencia de 1,0. Medido con la cámara calculada con OpenCV (`grafico:=false`).
+**Referencia.** La solución del profesorado, con las semillas 0, 1 y 2, obtiene un tiempo hasta el objetivo entre 44 y 52 s, un error final de posición entre 0,05 y 0,13 m y de rumbo entre 0,3 y 1,1°, con una permanencia de 1,0. Medido con la cámara calculada con OpenCV (`grafico:=false`).
 
 ![El BlueROV2 en el tanque. Al fondo, en la pared, el marcador que debe encontrar.](../../doc/img/ej2.jpg)
 

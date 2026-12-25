@@ -12,3 +12,4 @@
 | `El BlueBoat no se ha movido` | En los ejercicios 3 y 5 hay que llamar al servicio `/ejN/empezar` |
 | La simulación va a saltos | Usa `calidad:=low`, `resolucion:=0.5` y `rviz:=false` |
 | Mis cambios no se aplican | Compila con `--symlink-install` y vuelve a lanzar tu nodo |
+| La ventana 3D o las cámaras se congelan | Suele pasar al dibujar sin tarjeta gráfica. Usa `grafico:=false` |

@@ -31,7 +31,7 @@ El multihaz está 0,2 m por debajo del centro del barco. Las distancias tienen u
 - `objetos_encontrados` y `falsos_positivos`: un objeto cuenta si lo sitúas a menos de 2 m.
 - `error_objetos_medio_m`, `distancia_recorrida_m` y `duracion_s`.
 
-**Referencia.** La solución del profesorado, con la semilla 0, obtiene una cobertura de 1,00, un error del mapa de 1,4 cm, todos los objetos sin falsos positivos y una duración de 433 s.
+**Referencia.** La solución del profesorado, con las semillas 0 y 1, obtiene una cobertura de 1,00, un error del mapa de 1,4 cm, todos los objetos sin falsos positivos y una duración entre 415 y 433 s.
 
 ![Mapa de la semilla 0 obtenido por la solución del profesorado, con los objetos reales y los detectados.](../../doc/img/ej4.png)
 

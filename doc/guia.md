@@ -82,11 +82,11 @@ ros2 control list_controllers -c /bluerov/controller/controller_manager
 
 Necesitas Linux con Docker, un procesador x86-64 y unos 20 GB de disco libres. Una tarjeta NVIDIA con el *NVIDIA Container Toolkit* permite usar la ventana 3D y las cámaras del simulador; sin ella también puedes hacer los cinco ejercicios.
 
-1. Haz un fork de `https://github.com/slopezba/robots_aereos_y_submarinos` desde GitHub y clónalo:
+1. Haz un fork de `https://github.com/slopezba/Robots_aereos_y_submarinos` desde GitHub y clónalo:
 
 ```bash
-git clone https://github.com/TU_USUARIO/robots_aereos_y_submarinos.git
-cd robots_aereos_y_submarinos
+git clone https://github.com/TU_USUARIO/Robots_aereos_y_submarinos.git
+cd Robots_aereos_y_submarinos
 ```
 
 2. Da permiso al contenedor para abrir ventanas y arráncalo:
