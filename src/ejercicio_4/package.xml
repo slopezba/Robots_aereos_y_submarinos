@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>ejercicio_4</name>
+  <version>1.0.0</version>
+  <description>Ejercicio 4 de robótica marina.</description>
+  <maintainer email="asignatura@example.com">Robots aéreos y submarinos, UJI</maintainer>
+  <license>Sin definir</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>sura_msgs</exec_depend>
+  <exec_depend>uji_escenarios</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
