@@ -1,33 +1,48 @@
+# Con tarjeta NVIDIA:  docker compose up -d robotica
+# Sin ella:            docker compose up -d sin-gpu
+# En los dos casos:    docker exec -it robotica bash
+
+x-comun: &comun
+  image: inesperez03/roscones26_roboticamarina:humble-20261026
+  container_name: robotica
+  network_mode: host
+  ipc: host
+  working_dir: /root/roscones26_roboticamarina
+  stdin_open: true
+  tty: true
+  command: >
+    bash -c "
+    echo 'source /opt/ros/humble/setup.bash' >> /root/.bashrc &&
+    echo 'source /root/roscones26_roboticamarina/install/setup.bash' >> /root/.bashrc &&
+    exec tail -f /dev/null
+    "
+
+x-entorno: &entorno
+  DISPLAY: ${DISPLAY:-}
+  QT_X11_NO_MITSHM: "1"
+  ROS_LOCALHOST_ONLY: "1"
+  # Sin esto CycloneDDS se queda sin participantes al lanzar los dos robots.
+  CYCLONEDDS_URI: <CycloneDDS><Domain><Discovery><ParticipantIndex>auto</ParticipantIndex><MaxAutoParticipantIndex>100</MaxAutoParticipantIndex></Discovery></Domain></CycloneDDS>
+
 services:
-  roscones26:
-    image: inesperez03/roscones26_roboticamarina:humble-20261026
-    container_name: roscones26
-
+  robotica:
+    <<: *comun
     gpus: all
-
-    network_mode: host
-    ipc: host
-
     environment:
-      - DISPLAY=${DISPLAY}
-      - ROS_LOCALHOST_ONLY=1
-      - CYCLONEDDS_URI=<CycloneDDS><Domain><Discovery><ParticipantIndex>auto</ParticipantIndex><MaxAutoParticipantIndex>100</MaxAutoParticipantIndex></Discovery></Domain></CycloneDDS>
-      - NVIDIA_DRIVER_CAPABILITIES=all
-      - QT_X11_NO_MITSHM=1
-
+      <<: *entorno
+      NVIDIA_DRIVER_CAPABILITIES: all
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - /dev/dri:/dev/dri
       - ./src:/root/roscones26_roboticamarina/src/roscones26_robotica_marina/src
+      - ./entregas:/root/roscones26_roboticamarina/entregas
 
-    working_dir: /root/roscones26_roboticamarina
-
-    stdin_open: true
-    tty: true
-
-    command: >
-      bash -c "
-      echo 'source /opt/ros/humble/setup.bash' >> /root/.bashrc &&
-      echo '[ -f /root/roscones26_roboticamarina/install/setup.bash ] && source /root/roscones26_roboticamarina/install/setup.bash' >> /root/.bashrc &&
-      exec tail -f /dev/null
-      "
+  sin-gpu:
+    <<: *comun
+    profiles: [sin-gpu]
+    environment:
+      <<: *entorno
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./src:/root/roscones26_roboticamarina/src/roscones26_robotica_marina/src
+      - ./entregas:/root/roscones26_roboticamarina/entregas
