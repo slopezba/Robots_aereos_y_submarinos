@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>uji_escenarios</name>
+  <version>1.0.0</version>
+  <description>Escenarios de los ejercicios de robótica marina de la UJI.</description>
+  <maintainer email="asignatura@example.com">Robots aéreos y submarinos, UJI</maintainer>
+  <license>Sin definir</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>controller_manager_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>sura_msgs</exec_depend>
+  <exec_depend>sura_bringup</exec_depend>
+  <exec_depend>stonefish_ros2</exec_depend>
+  <exec_depend>roscon2026_stonefish</exec_depend>
+  <exec_depend>roscon2026_bringup</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

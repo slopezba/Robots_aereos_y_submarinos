@@ -1,0 +1,91 @@
+# Parámetros de los ejercicios.
+# {rango: [a, b]} se sortea con la semilla que se pasa al lanzar el ejercicio.
+# La misma semilla genera siempre el mismo escenario.
+
+ejercicio_1:
+  corriente:
+    modulo: {rango: [0.05, 0.25]}         # m/s
+    direccion_deg: {rango: [0.0, 360.0]}  # hacia dónde empuja, en NED
+  ruta:
+    puntos: 6
+    separacion: {rango: [8.0, 14.0]}      # m entre puntos consecutivos
+    giro_max_deg: 100.0                   # cambio de rumbo máximo entre tramos
+  radio_paso: 1.5                         # m para dar un punto por alcanzado
+
+ejercicio_2:
+  corriente:
+    modulo: {rango: [0.0, 0.12]}
+    direccion_deg: {rango: [0.0, 360.0]}
+  marcador:
+    id: 20
+    lado: 0.5                             # m
+    profundidad: {rango: [1.2, 2.8]}
+  distancia_objetivo: 1.0                 # m entre la cámara y el marcador
+  camara:
+    pausa_s: {rango: [12.0, 22.0]}        # tiempo entre apagones
+    apagon_s: {rango: [1.0, 3.0]}         # duración de cada apagón
+    ruido: 8.0                            # desviación típica, en niveles de gris
+    contraste: {rango: [0.5, 0.9]}
+
+ejercicio_3:
+  corriente:
+    modulo: {rango: [0.0, 0.08]}
+    direccion_deg: {rango: [0.0, 360.0]}
+  imu:
+    frecuencia: 50.0
+    ruido_giro: 0.01                      # rad/s
+    sesgo_giro: {rango: [-0.02, 0.02]}    # rad/s, constante y desconocido
+    ruido_actitud: 0.01                   # rad, solo alabeo y cabeceo
+  dvl:
+    frecuencia: 5.0
+    ruido: 0.03                           # m/s
+    escala: {rango: [0.97, 1.03]}         # error de escala desconocido
+    prob_atipico: 0.04
+    atipico: 0.8                          # m/s
+    corte_inicio_s: {rango: [50.0, 80.0]} # desde el primer dato
+    corte_duracion_s: 20.0
+  presion:
+    frecuencia: 10.0
+    ruido: 150.0                          # Pa
+  camara:
+    frecuencia: 2.0
+    visible_s: 8.0                        # tiempo con agua clara
+    turbia_s: {rango: [15.0, 25.0]}       # tiempo sin visibilidad
+  piloto:
+    velocidad: 0.25                       # m/s
+    profundidad: {rango: [1.0, 1.8]}
+
+ejercicio_4:
+  corriente:
+    modulo: {rango: [0.0, 0.12]}
+    direccion_deg: {rango: [0.0, 360.0]}
+  zona:
+    largo: 40.0                           # m, eje x (norte)
+    ancho: 24.0                           # m, eje y (este)
+  fondo:
+    profundidad: {rango: [7.0, 9.0]}      # m, profundidad media
+    relieve: 1.2                          # m, amplitud del relieve natural
+  objetos: {rango: [3, 6]}
+  multihaz:
+    haces: 64
+    apertura_deg: 90.0
+    frecuencia: 4.0
+    ruido: 0.05                           # m
+
+ejercicio_5:
+  corriente:
+    modulo: {rango: [0.0, 0.12]}
+    direccion_deg: {rango: [0.0, 360.0]}
+  ruta:
+    puntos: 7
+    separacion: {rango: [7.0, 12.0]}
+    giro_max_deg: 80.0
+  velocidad_barco: {rango: [0.25, 0.35]}   # m/s
+  formacion:
+    detras: 2.0                           # m por detrás de la popa, en ejes del barco
+    profundidad: 3.0                      # m
+  enlace:
+    periodo: {rango: [1.0, 3.0]}          # s entre mensajes
+    retardo: {rango: [0.5, 2.0]}          # s
+    perdida: {rango: [0.1, 0.4]}          # probabilidad de perder un mensaje
+    ruido_posicion: 0.15                  # m
